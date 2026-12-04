@@ -170,7 +170,7 @@ local L = LibStub("AceLocale-3.0"):GetLocale("LudiusPlus")
 -- BLIZZARD SOURCE PROVENANCE - AND HOW TO RE-CHECK IT EACH PATCH (READ THIS!)
 -- ============================================================================
 --
--- LAST CHECKED AGAINST: wow-ui-source 12.1.5 (build 70391). When you run the
+-- LAST CHECKED AGAINST: wow-ui-source 12.1.7 (build 71263). When you run the
 -- routine below, diff from this build to the new one and update this line.
 --
 -- DELIBERATELY SKIPPED Blizzard behavior (so a re-check doesn't keep re-flagging):
@@ -230,7 +230,10 @@ local L = LibStub("AceLocale-3.0"):GetLocale("LudiusPlus")
 --       If a signature changes, our call sites change with it. GetEntryQuantity
 --       in particular carries the unredeemed-copies rule that Recent tile counts
 --       depend on, so VariantRecord hands it each variant rather than restating
---       the arithmetic.
+--       the arithmetic. Since 12.1.7 FormatPrice gets its currency icon from
+--       CatalogShopUtil.GetVCMarkupByCurrencyCode (Blizzard_CatalogShopSharedUtil,
+--       now a dependency of Blizzard_HousingTemplates). That is a plain table
+--       lookup with no C_CatalogShop call, so our tiles can still call it safely.
 --   * Blizzard_HousingTemplates/Blizzard_HousingCatalogCategories.lua (+ .xml)
 --       The category pane. Source for our Recent button styling, the room-category
 --       and "unselected" fakes, and the SetFocus choke-point hook. Key symbols:
